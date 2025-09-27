@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="text-center mb-5">
+            <h1 class="display-4 mb-4">
+                <i class="fas fa-cube text-primary me-3"></i>CubeSolver
+            </h1>
+            <p class="lead text-muted">
+                AI-powered Rubik's Cube solver that can analyze photos of your cube and provide step-by-step solutions
+            </p>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-camera fa-3x text-primary"></i>
+                        </div>
+                        <h5 class="card-title">Capture & Solve</h5>
+                        <p class="card-text">
+                            Take photos of each face of your Rubik's cube and get an AI-powered solution with step-by-step instructions.
+                        </p>
+                        <a href="{{ url_for('capture') }}" class="btn btn-primary">
+                            <i class="fas fa-camera me-2"></i>Start Capturing
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-random fa-3x text-success"></i>
+                        </div>
+                        <h5 class="card-title">Random Cube</h5>
+                        <p class="card-text">
+                            Generate a random scrambled cube and practice solving it. Perfect for speedcubing practice!
+                        </p>
+                        <a href="{{ url_for('generate_random') }}" class="btn btn-success">
+                            <i class="fas fa-random me-2"></i>Generate Random
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-brain fa-2x text-info"></i>
+                        </div>
+                        <h6 class="card-title">AI-Powered</h6>
+                        <p class="card-text small">
+                            Uses advanced computer vision and AI algorithms to analyze cube states
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-list-ol fa-2x text-warning"></i>
+                        </div>
+                        <h6 class="card-title">Step-by-Step</h6>
+                        <p class="card-text small">
+                            Get detailed move descriptions and visual guidance for each step
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-mobile-alt fa-2x text-danger"></i>
+                        </div>
+                        <h6 class="card-title">Mobile Friendly</h6>
+                        <p class="card-text small">
+                            Works great on mobile devices with camera integration
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <h4 class="mb-3">How It Works</h4>
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <div class="d-flex flex-column align-items-center">
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mb-2" style="width: 50px; height: 50px;">
+                            <span class="fw-bold">1</span>
+                        </div>
+                        <small class="text-muted">Take photos of each cube face</small>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="d-flex flex-column align-items-center">
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mb-2" style="width: 50px; height: 50px;">
+                            <span class="fw-bold">2</span>
+                        </div>
+                        <small class="text-muted">AI analyzes the cube state</small>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="d-flex flex-column align-items-center">
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mb-2" style="width: 50px; height: 50px;">
+                            <span class="fw-bold">3</span>
+                        </div>
+                        <small class="text-muted">Get optimal solution</small>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="d-flex flex-column align-items-center">
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mb-2" style="width: 50px; height: 50px;">
+                            <span class="fw-bold">4</span>
+                        </div>
+                        <small class="text-muted">Follow step-by-step moves</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

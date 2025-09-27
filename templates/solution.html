@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="text-center mb-4">
+            <h2>
+                <i class="fas fa-trophy me-2 text-warning"></i>Solution Found!
+            </h2>
+            <p class="lead">
+                Your cube can be solved in <strong>{{ total_moves }}</strong> moves
+            </p>
+        </div>
+
+        {% if total_moves == 0 %}
+            <div class="text-center">
+                <div class="alert alert-success">
+                    <h4 class="alert-heading">
+                        <i class="fas fa-check-circle me-2"></i>Cube Already Solved!
+                    </h4>
+                    <p class="mb-0">Your Rubik's cube is already in the solved state.</p>
+                </div>
+            </div>
+        {% else %}
+            <div class="row">
+                <!-- Solution steps -->
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">
+                                <i class="fas fa-list-ol me-2"></i>Solution Steps
+                            </h5>
+                            <span class="badge bg-primary">{{ total_moves }} moves</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="solution-steps" style="max-height: 400px; overflow-y: auto;">
+                                {% for move_info in moves %}
+                                <div class="d-flex align-items-center p-3 border rounded mb-2 move-step" data-move="{{ move_info.move }}">
+                                    <div class="step-number me-3">
+                                        <span class="badge bg-secondary rounded-circle" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;">
+                                            {{ move_info.step }}
+                                        </span>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <span class="fw-bold fs-5 me-2">{{ move_info.move }}</span>
+                                                <span class="text-muted">{{ move_info.description }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Move notation reference -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h6 class="mb-0">
+                                <i class="fas fa-question-circle me-2"></i>Move Notation Reference
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>Basic Moves:</h6>
+                                    <ul class="list-unstyled">
+                                        <li><strong>R</strong> - Right face clockwise 90°</li>
+                                        <li><strong>L</strong> - Left face clockwise 90°</li>
+                                        <li><strong>U</strong> - Upper face clockwise 90°</li>
+                                        <li><strong>D</strong> - Down face clockwise 90°</li>
+                                        <li><strong>F</strong> - Front face clockwise 90°</li>
+                                        <li><strong>B</strong> - Back face clockwise 90°</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Modifiers:</h6>
+                                    <ul class="list-unstyled">
+                                        <li><strong>'</strong> (prime) - Counterclockwise turn</li>
+                                        <li><strong>2</strong> - 180° turn (half turn)</li>
+                                    </ul>
+                                    <h6 class="mt-3">Examples:</h6>
+                                    <ul class="list-unstyled">
+                                        <li><strong>R'</strong> - Right face counterclockwise</li>
+                                        <li><strong>U2</strong> - Upper face 180°</li>
+                                        <li><strong>F'</strong> - Front face counterclockwise</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+        
+        <div class="text-center mt-4">
+            <a href="{{ url_for('reset') }}" class="btn btn-outline-secondary me-2">
+                <i class="fas fa-redo me-1"></i>Solve Another Cube
+            </a>
+            <button type="button" class="btn btn-primary" onclick="window.print()">
+                <i class="fas fa-print me-1"></i>Print Solution
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}

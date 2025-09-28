@@ -5,7 +5,7 @@ from werkzeug.utils import secure_filename
 from app import app, db
 from models import CubeSolveSession
 from cube_solver import CubeSolver
-from image_processor import CubeImageProcessor
+from image_processor_simple import CubeImageProcessor
 from cube_generator import CubeGenerator
 import logging
 

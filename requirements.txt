@@ -1,9 +1,9 @@
 flask==2.3.3
 flask-sqlalchemy==3.0.5
 kociemba==1.2.1
-numpy==1.24.3
-opencv-python-headless==4.8.1.78
-pillow==10.0.1
-psycopg2-binary==2.9.7
-sqlalchemy==2.0.20
+numpy
+opencv-python-headless
+pillow
+psycopg2-binary
+sqlalchemy>=2.0.25
 werkzeug==2.3.7
